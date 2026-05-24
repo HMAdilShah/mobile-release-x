@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.js.map
+*.d.ts
+!bin/mobile-release.js
+.env
+.env.*
+credentials/
+build/releases/
+scripts/play-store-upload.js
+testproject/

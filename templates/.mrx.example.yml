@@ -1,0 +1,90 @@
+# ═══════════════════════════════════════════════════════════
+# .mrx.yml — MobileReleaseX Configuration
+# https://mobile-release-x.dev/docs/configuration
+# ═══════════════════════════════════════════════════════════
+
+projectName: my-awesome-app
+projectType: flutter  # flutter | android | react-native
+
+# ─── Version Management ────────────────────────────────────
+versioning:
+  strategy: semver
+  pubspecPath: pubspec.yaml
+  gradlePath: android/app/build.gradle
+  autoTag: true
+  tagPrefix: "v"
+
+# ─── Build Configuration ──────────────────────────────────
+build:
+  outputDir: build/releases
+  flutterPath: flutter
+  defaultFlavor: production
+  defaultTarget: lib/main.dart
+  obfuscate: false
+  splitDebugInfo: build/debug-info
+
+# ─── Changelog Generation ─────────────────────────────────
+changelog:
+  outputPath: CHANGELOG.md
+  format: keepachangelog
+  commitTypes:
+    feat: "✨ Features"
+    fix: "🐛 Bug Fixes"
+    perf: "⚡ Performance"
+    refactor: "♻️ Refactoring"
+    docs: "📚 Documentation"
+    chore: "🔧 Chores"
+    ci: "👷 CI/CD"
+  excludePatterns:
+    - "chore(release)"
+    - "Merge pull request"
+    - "Merge branch"
+
+# ─── Firebase App Distribution ────────────────────────────
+firebase:
+  projectId: your-firebase-project-id
+  androidAppId: "1:000000000000:android:0000000000000000"
+  iosAppId: "1:000000000000:ios:0000000000000000"
+  defaultGroup: testers
+  releaseNotesFile: RELEASE_NOTES.md
+
+# ─── Google Play Store ────────────────────────────────────
+playStore:
+  packageName: com.example.app
+  serviceAccountPath: credentials/play-store-service-account.json
+  defaultTrack: internal   # internal | alpha | beta | production
+  rolloutPercentage: 100
+
+# ─── Environments ─────────────────────────────────────────
+environments:
+  dev:
+    apiUrl: https://api-dev.example.com
+    buildFlavor: dev
+
+  staging:
+    apiUrl: https://api-staging.example.com
+    buildFlavor: staging
+    playStoreTrack: internal
+
+  production:
+    apiUrl: https://api.example.com
+    buildFlavor: production
+    playStoreTrack: internal
+
+# ─── Safety Checks ────────────────────────────────────────
+safety:
+  requireCleanGit: true       # Warn if there are uncommitted changes
+  requireTests: false         # Block release if tests fail
+  confirmProduction: true     # Require typing version to confirm production
+
+# ─── CI/CD Settings ───────────────────────────────────────
+ci:
+  provider: github-actions    # github-actions | gitlab-ci | bitrise | circleci
+  defaultBranch: main
+  runTests: true
+
+# ─── Plugins ──────────────────────────────────────────────
+# plugins:
+#   - mobile-release-x-slack
+#   - mobile-release-x-sentry
+#   - mobile-release-x-discord
